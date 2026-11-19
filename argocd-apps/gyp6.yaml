@@ -19,6 +19,6 @@ spec:
   syncPolicy:
     automated:
       prune: true
-      selfHeal: false   # у п.6а спершу false (OutOfSync), потім true (повернення значень з Git)
+      selfHeal: true   # у п.6а спершу false (OutOfSync), потім true (повернення значень з Git)
     syncOptions:
       - CreateNamespace=true
