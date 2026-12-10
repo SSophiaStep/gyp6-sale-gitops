@@ -9,7 +9,7 @@ backend:
 
 frontend:
   image:
-    tag: "1.1.0"
+    tag: "1.2.0"
   replicaCount: 4
   rollout:
     enabled: true
