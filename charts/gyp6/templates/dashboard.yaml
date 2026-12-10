@@ -1,0 +1,13 @@
+{{- if .Values.metrics.enabled }}
+{{- $full := include "gyp6.fullname" . }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $full }}-dashboard
+  namespace: {{ .Release.Namespace }}
+  {{- include "gyp6.meta" (dict "root" . "component" "dashboard") | nindent 2 }}
+    grafana_dashboard: "1"
+data:
+  gyp6.json: |
+{{ .Files.Get "dashboards/gyp6.json" | indent 4 }}
+{{- end }}

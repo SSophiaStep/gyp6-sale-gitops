@@ -62,6 +62,11 @@ spec:
                 configMapKeyRef:
                   name: {{ $full }}-config
                   key: INTERNAL_BACKEND_URL
+            - name: APP_VERSION
+              value: {{ .Values.frontend.image.tag | default .Chart.AppVersion | quote }}
+            {{- with .Values.frontend.env }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
           resources:
             {{- toYaml .Values.frontend.resources | nindent 12 }}
           readinessProbe:

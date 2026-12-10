@@ -10,9 +10,23 @@ backend:
 frontend:
   image:
     tag: "1.2.0"
-  replicaCount: 4
+  replicaCount: 5
+  env:
+    - name: FAIL_RATE
+      value: "0"
   rollout:
     enabled: true
+    analysis:
+      enabled: false
+    canary:
+      steps:
+        - setWeight: 20
+        - pause: {duration: 30s}
+        - setWeight: 60
+        - pause: {duration: 30s}
+
+metrics:
+  enabled: false
 
 ingress:
   enabled: true
@@ -22,7 +36,6 @@ hooks:
 tests:
   enabled: false
 
-# Неіснуючий тег стане Degraded за хвилину, а не за 10
 progressDeadlineSeconds: 60
 
 secret:

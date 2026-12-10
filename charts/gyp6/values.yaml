@@ -19,6 +19,11 @@ imagePullPolicy: IfNotPresent
 # Скільки секунд чекати готовності нового ReplicaSet, перш ніж Deployment стане Degraded
 progressDeadlineSeconds: 600
 
+# Метрики Prometheus: ServiceMonitor і дашборд Grafana (потрібні CRD kube-prometheus-stack)
+metrics:
+  enabled: false
+  path: /metrics
+
 hooks:
   enabled: true
 tests:
@@ -56,8 +61,14 @@ frontend:
   replicaCount: 1
   port: 3000
   # Progressive delivery (Argo Rollouts): Rollout замінює Deployment, коли enabled: true
+  # Додаткові змінні оточення (наприклад, FAIL_RATE для демонстрації збійної версії)
+  env: []
   rollout:
     enabled: false
+    analysis:
+      enabled: false
+      prometheusAddress: http://kps-prometheus.monitoring:9090
+      selector: 'namespace="gyp6",service="gyp6-frontend"'
     canary:
       steps:
         - setWeight: 25

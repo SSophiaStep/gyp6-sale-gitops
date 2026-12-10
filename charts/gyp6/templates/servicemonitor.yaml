@@ -1,0 +1,17 @@
+{{- if .Values.metrics.enabled }}
+{{- $full := include "gyp6.fullname" . }}
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: {{ $full }}-frontend
+  namespace: {{ .Release.Namespace }}
+  {{- include "gyp6.meta" (dict "root" . "component" "frontend") | nindent 2 }}
+spec:
+  selector:
+    matchLabels:
+      {{- include "gyp6.selectorLabels" (dict "root" . "component" "frontend") | nindent 6 }}
+  endpoints:
+    - port: http
+      path: {{ .Values.metrics.path }}
+      interval: 15s
+{{- end }}
